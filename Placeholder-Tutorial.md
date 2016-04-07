@@ -1,6 +1,6 @@
 # v1.0.0
 
-## Default Use Tutorial
+### Default Use Tutorial
 Import script files below html code, auto generate virtual placeholde on browser isn't support native placeholder porperty.
 
 ```html
