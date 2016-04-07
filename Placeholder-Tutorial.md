@@ -1,6 +1,6 @@
 # v1.0.0
 
-### Import script files below html code
+#### Import script files below html code, auto generate virtual placeholde on browser isn't support native placeholder porperty.
 ```html
 ...
 <script type="text/javascript" src="code-snippet.js"></script>
@@ -8,7 +8,7 @@
 ...
 ```
 
-### If you add dynamically created <input> element and want generate placeholder
+#### If you add dynamically created <input> element and want generate placeholder.
 
 ```javascript
 var createdElems = document.getElementById('add-area').getElementsByTagName('input');
