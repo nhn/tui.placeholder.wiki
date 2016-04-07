@@ -10,7 +10,7 @@ Import script files below html code, auto generate virtual placeholde on browser
 ...
 ```
 
-If you add dynamically created <input> element and want generate placeholder.
+If you add dynamically created <input> elements and want generate placeholder.
 
 ```javascript
 var createdElems = document.getElementById('add-area').getElementsByTagName('input');
