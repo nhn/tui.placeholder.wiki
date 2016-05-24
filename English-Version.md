@@ -20,7 +20,7 @@ Now, you can meet ```placeholder``` in IE7~11.
 
 ### How to use the placeholder component?
 
-**Step 1. The script loads the associated file in a html page. (ㅜㅜㅜNow code-snippet.js is supported below v1.1.1)**
+**Step 1. The script loads the associated file in a html page. (ㅜㅜㅜNow code-snippet.js is supported below v1.1.3)**
 ```html
 ....
 <script type="text/javascript" src="code-snippet.js"></script>
@@ -30,24 +30,33 @@ Now, you can meet ```placeholder``` in IE7~11.
 
 **Step 2. Call a function to create a placeholder in three ways.**
 
-Way 1. Load script files, and you can add a script under html ends.
+* Way 1. Load script files, and you can add a script under html ends.
 ```html
 <html>
    <head></head>
    <body>
       ....
       <script type="text/javascript">
-          tui.component.placeholder();
+          tui.component.placeholder.generate();
       </script>
    </body>
 </html>
 ```
+> The above way can create a placeholder is the fastest, but if you go back to the page, enter the letters occur in the `<input>` may overlap the placeholder text. In this case, call the `hideOnInputHavingValue` API ending at the time the page loads. See below.
 
-Way 2. If you use native JavaScript, you can call in ```onload``` event completion function.  
+```javascript
+tui.component.placeholder.generate();
+
+$(document).ready(function() {
+    tui.component.placeholder.hideOnInputHavingValue();
+});
+```
+
+* Way 2. If you use native JavaScript, you can call in ```onload``` event completion function.  
 (The virtual placeholder is generated after loading all image files)
 ```javascript
 function makePlaceholder() {
-    tui.component.placeholder();
+    tui.component.placeholder.generate();
 }
 
 if (window.addEventListener) { 
@@ -58,11 +67,11 @@ if (window.addEventListener) {
     window.onload = makePlaceholder;
 }
 ```
-Way 3. If you use jQuery, you can call in ```ready``` function.  
+* Way 3. If you use jQuery, you can call in ```ready``` function.  
 (You can create a placeholder faster and more reliably then Way 2)
 ```javascript
 $(document).ready(function() {
-    tui.component.placeholder();
+    tui.component.placeholder.generate();
 });
 ```
 
