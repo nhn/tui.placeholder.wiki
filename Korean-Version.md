@@ -20,7 +20,7 @@ IE10,11에서는 ```placeholder``` 속성을 사용할 수 있지만 태그에 �
 
 ### placeholder 컴포넌트는 어떻게 사용하나요?
 
-**Step 1. html 페이지에서 관련 스크립트 파일들을 로드합니다. (현재 code-snippet.js v1.1.1까지 지원합니다)**
+**Step 1. html 페이지에서 관련 스크립트 파일들을 로드합니다. (현재 code-snippet.js v1.1.3까지 지원합니다)**
 ```html
 ....
 <script type="text/javascript" src="code-snippet.js"></script>
@@ -30,23 +30,33 @@ IE10,11에서는 ```placeholder``` 속성을 사용할 수 있지만 태그에 �
 
 **Step 2. 다음 3가지 방법으로 placeholder를 생성하는 함수를 호출해 생성합니다.**
 
-방법 1. Step 1번의 파일들을 로드하고 html이 끝나는 시점에 호출 스크립트를 추가할 수 있습니다.
+* 방법 1. Step 1번의 파일들을 로드하고 html이 끝나는 시점에 호출 스크립트를 추가할 수 있습니다.
 ```html
 <html>
    <head></head>
    <body>
       ....
       <script type="text/javascript">
-          tui.component.placeholder();
+          tui.component.placeholder.generate();
       </script>
    </body>
 </html>
 ```
-방법 2. 네이티브 자바스크립트를 사용할 경우 페이지 onload 이벤트 완료 시점에서 호출할 수 있습니다.
+
+> 위 방법은 가장 빠르게 placeholder를 생성할 수 있지만 `<input>`에 글자를 입력한 후 페이지 뒤로 가기가 발생하면 입력한 글자와 placeholder가 겹칠 수 있습니다. 이 때 페이지 로드가 끝나는 시점에서 `hideOnInputHavingValue` API를 호출합니다. 아래를 참고하세요. 
+
+```javascript
+tui.component.placeholder.generate();
+ 
+$(document).ready(function() {
+    tui.component.placeholder.hideOnInputHavingValue();
+});
+``` 
+* 방법 2. 네이티브 자바스크립트를 사용할 경우 페이지 onload 이벤트 완료 시점에서 호출할 수 있습니다.
 (이미지 파일까지 모두 로드된 후 placeholder가 생성됩니다)
 ```javascript
 function makePlaceholder() {
-    tui.component.placeholder();
+    tui.component.placeholder.generate();
 }
 
 if (window.addEventListener) { 
@@ -57,11 +67,12 @@ if (window.addEventListener) {
     window.onload = makePlaceholder;
 }
 ```
-방법 3. jQuery를 사용할 경우 페이지 로드 함수에서 호출할 수 있습니다.
+
+* 방법 3. jQuery를 사용할 경우 페이지 로드 함수에서 호출할 수 있습니다.
 (2번의 방법보다 빠르고 안정적으로 placeholder를 생성할 수 있습니다)
 ```javascript
 $(document).ready(function() {
-    tui.component.placeholder();
+    tui.component.placeholder.generate();
 });
 ```
 
