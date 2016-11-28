@@ -20,7 +20,7 @@ Now, you can meet ```placeholder``` in IE7~11.
 
 ### How to use the placeholder component?
 
-**Step 1. The script loads the associated file in a html page. (ㅜㅜㅜNow code-snippet.js is supported below v1.1.3)**
+**Step 1. The script loads the associated file in a html page. (Now code-snippet.js is supported below v1.1.3)**
 ```html
 ....
 <script type="text/javascript" src="code-snippet.js"></script>
