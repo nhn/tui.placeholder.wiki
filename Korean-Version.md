@@ -76,7 +76,7 @@ $(document).ready(function() {
 });
 ```
 
-#### 동적으로 생성된 태그에 placeholder를 넣고 싶다면 어떻게 해야되나요?
+### 동적으로 생성된 태그에 placeholder를 넣고 싶다면 어떻게 해야되나요?
 placeholder를 생성하는 함수의 매개변수로 **동적으로 생성된 태그 리스트**를 넘기면 자동으로 생성됩니다.
 
 그리고 placeholder가 생성된 태그를 삭제할 때 꼭 `tui.component.placeholder.remove()` API를 호출해 placeholder를 지워야 정상 동작합니다.
