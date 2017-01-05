@@ -11,7 +11,7 @@ As follows you use ```placeholder``` property to the input tag.
 ```
 
 Unfortunately, previous versions of IE9 apply ```placeholder``` property, even if it did not show on the screen.  
-When the IE10,11 can use the ```placeholder``` property, but there are issues focusing on the input tag is set to disappear in the ``` placeholder``` content. 
+When the IE10, 11 can use the ```placeholder``` property, but there are issues focusing on the input tag is set to disappear in the ``` placeholder``` content. 
 
 To solve these problems **placeholder component** is created.
 
@@ -77,5 +77,8 @@ $(document).ready(function() {
 
 ### If you want to put a placeholder for dynamically generated tags?
 
-Call a function generating placeholder once pass the dynamically generated tag list as a parameter.  
+Call a function generating placeholder once pass the dynamically generated tag list as a parameter.
+
+Also, the placeholder must be removed by calling `tui.component.placeholder.remove()` API before deleting the tag that attached the placeholder.
+
 For more information, please refer to the following [Sample Page](https://nhnent.github.io/tui.component.placeholder/latest/tutorial-sample2.html)!
